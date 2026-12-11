@@ -8,6 +8,17 @@
 
 > **Say what you want done. Nayantra decides who does it, which way they go, and whether it is safe, then explains why.**
 
+### Run it in a few minutes, no GPU, ROS 2 or API key
+
+```bash
+git clone https://github.com/shashankbr27/nayantra.git && cd nayantra
+pip install -e ".[test]"
+(cd web && npm ci && npm run build)   # once
+nayantra-core                         # stub mode: 4 fleets, 16 simulated robots → http://localhost:8000/
+```
+
+Got a GPU machine? `./nayantra.sh detect` checks your OS, GPU, memory and disk and tells you whether Isaac Sim or Gazebo will run; `./nayantra.sh setup` installs the right one and `./nayantra.sh start` brings up the simulator, Nav2, core and dashboard. Real Nav2 robots plug in through the same adapter.
+
 Nayantra is a control plane for running several robot fleets (ground
 vehicles, drones, quadrupeds, humanoids) on one shared map. It sits **above**
 the robots' own navigation stacks. Operators work in a mission-control UI or
